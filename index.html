@@ -330,11 +330,11 @@ const pillars=[
 $('pillars').innerHTML=pillars.map(p=>`<div class="pl" style="--c:${p.c}">${p.s}<h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${chips(p.k)}</div>`).join('');
 
 const jobs=[
- {now:1,t:'Técnico en Seguridad y Datos',o:'Great-Corporation S.A.S. · Quito',w:'dic. 2025 – actualidad',d:['Fiscalización vial con sistemas de cámaras para consorcios de tránsito en Ecuador y Perú.','Desarrollo e integración de casilleros electrónicos con plataformas de gestión.','Procesos ETL y análisis de datos con herramientas de BI y Python (Flask) para apoyar la toma de decisiones.']},
- {now:1,t:'Instructor de educación continua',o:'Centro de Educación Continua · Escuela Politécnica Nacional',w:'2026',d:['Cursos de PostgreSQL avanzado, IA para automatización, fundamentos de Big Data e IA, y logística eficiente.']},
- {t:'Supervisor de Operaciones y Ventas',o:'Cedar Point · Sandusky, Ohio, EE. UU.',w:'may. 2025 – sept. 2025',d:['Análisis de ventas e indicadores operativos con herramientas de Business Intelligence.','Supervisión de equipos de trabajo en un entorno internacional de alta demanda.']},
+ {now:1,t:'Técnico en Seguridad y Datos',o:'Great-Corporation S.A.S. · Quito',w:'dic. 2025 – actualidad',d:['Fiscalización vial con sistemas de cámaras para consorcios de tránsito en Ecuador y Perú.','Desarrollo e integración de casilleros electrónicos con plataformas de gestión.','Procesos ETL y análisis de datos con herramientas de BI y Python (Flask) para apoyar la toma de decisiones.','Mantenimiento preventivo y correctivo de computadoras, laptops y servidores.']},
+ {now:1,t:'Instructor de educación continua',o:'Centro de Educación Continua · Escuela Politécnica Nacional',w:'jun. 2026 – dic. 2026',d:['Cursos de PostgreSQL avanzado, IA para automatización, fundamentos de Big Data e IA, y logística eficiente.']},
+ {t:'Supervisor de Operaciones y Ventas',o:'Cedar Point (alimentos y bebidas) · Sandusky, Ohio, EE. UU.',w:'may. 2025 – sept. 2025',d:['Análisis de ventas e indicadores operativos con herramientas de Business Intelligence para apoyar decisiones de gestión.','Supervisión de equipos y operaciones en un entorno internacional de alta demanda.']},
  {t:'Técnico Docente 1',o:'Departamento de Ciencias Exactas · Universidad de las Fuerzas Armadas ESPE',w:'nov. 2024 – mar. 2025',d:[]},
- {t:'Analista Junior de TI',o:'Atrilco Cía. Ltda. · Quito',w:'sept. 2022 – nov. 2023',d:['Configuración, mantenimiento y soporte de redes LAN/WAN.','Desarrollo de soluciones de datos con Python, PostgreSQL y Business Intelligence.']}
+ {t:'Analista Junior de TI',o:'Atrilco Cía. Ltda. · Quito',w:'sept. 2022 – nov. 2023',d:['Configuración, mantenimiento y soporte de infraestructura de red LAN/WAN.','Desarrollo de soluciones de datos con Python, PostgreSQL y Business Intelligence.']}
 ];
 $('jobs').innerHTML=jobs.map(j=>`<div class="job${j.now?' now':''}"><div class="when">${esc(j.w)}</div><h3>${esc(j.t)}</h3><div class="org">${esc(j.o)}</div>${j.d.length?'<ul>'+j.d.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':''}</div>`).join('');
 
@@ -366,13 +366,13 @@ $('courses').innerHTML=courses.map(c=>`<div class="course"><div class="top"><h3>
 
 const teach=[
  {t:'Técnico Docente 1',s:'Universidad de las Fuerzas Armadas ESPE · 2024–2025'},
- {t:'Tutor académico, Proyecto TEPES',s:'Universidad Politécnica Salesiana · 2021–2022'},
- {t:'Instructor de Programación en Python, 70 h',s:'CPROTEC Capacitaciones · 2021–2022'}
+ {t:'Tutor académico, Proyecto TEPES',s:'Universidad Politécnica Salesiana · sept. 2021 – jun. 2022'},
+ {t:'Instructor de Programación en Python, 70 h',s:'CPROTEC Capacitaciones · dic. 2021 – ene. 2022'}
 ];
 $('teach').innerHTML=teach.map(x=>`<div><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span></div>`).join('');
 
 const pubs=[
- {y:'2026',k:'Ponencia magistral',t:'Asignación dinámica de recursos en videovigilancia Edge mediante aprendizaje por refuerzo, predicción y resiliencia',s:'IV Congreso Fronteras del Conocimiento · Universidad Americana de Europa (UNADE)'},
+ {y:'2026',k:'Ponencia magistral · octubre',t:'Asignación dinámica de recursos en videovigilancia Edge mediante aprendizaje por refuerzo, predicción y resiliencia',s:'IV Congreso Fronteras del Conocimiento · Universidad Americana de Europa (UNADE)'},
  {y:'2026',k:'Artículo',t:'Internet de las cosas y análisis de datos en tiempo real: una revisión sistemática sobre aplicaciones, retos y tendencias',s:'Villegas Arreaga, D. E., y Pastaz Montes, J. F. · Conexus Revista Multidisciplinar · DOI 10.64018/conexus.v3i1.22'},
  {y:'2025',k:'Trabajo Fin de Máster',t:'Monitorización de la calidad de agua del río Puyo (Ecuador) mediante tecnologías IoT',s:'Máster Universitario en Internet de las Cosas · Universidad Internacional de La Rioja'},
  {y:'2025',k:'Artículo',t:'Impacto de los softwares educativos especializados para el fortalecimiento de competencias laborales',s:'López Chalán, R. B., Pastaz Montes, J. F., y Lozada Lozada, R. F. · Conexus Revista Multidisciplinar · DOI 10.64018/conexus.v2i1.8'},
@@ -391,9 +391,12 @@ $('skills').innerHTML=chips(['Python','Flask','SQL','PostgreSQL','Power BI','ETL
 
 const certs=[
  {ms:1,t:'Microsoft Power BI Data Analyst Associate (PL-300)',s:'Microsoft · 2026'},
- {ms:1,t:'Microsoft Azure Fundamentals (AZ-900)',s:'Microsoft · 2024'},
+ {ms:1,t:'Microsoft Azure Fundamentals (AZ-900)',s:'Microsoft · 2024 · 835/1000'},
  {t:'Auditor interno ISO 9001, 14001 y 45001',s:'CENFORPRO · 2025'},
  {t:'Azure Security Engineer (AZ-500), preparación',s:'Coursera y Microsoft · 2026'},
+ {t:'Azure Fundamentals (AZ-900), preparación del examen',s:'Coursera y Microsoft · 2026'},
+ {t:'Microsoft Power BI Data Analyst',s:'Coursera y Microsoft · 2026'},
+ {t:'ServSafe Food Protection Manager',s:'National Restaurant Association · 2025'},
  {t:'Generación de contenidos con IA, 40 h',s:'Universidad de las Fuerzas Armadas ESPE · 2025'},
  {t:'Programación en Python, 75 h',s:'Universidad Internacional de La Rioja · 2024'},
  {t:'Diplomado técnico en sistemas informáticos, 443 h',s:'Fundación Carlos Slim · 2023'}

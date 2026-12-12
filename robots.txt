@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fmontes999-dotcom.github.io/sitemap.xml

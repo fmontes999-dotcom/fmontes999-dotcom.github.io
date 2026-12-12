@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio Joel Pastaz</title>
+<meta name="description" content="Joel Fabián Pastaz Montes: Ingeniero en Telecomunicaciones, Máster en IoT y doctorando en IA. Datos, IoT, docencia e investigación en Quito, Ecuador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0d2d4d;--bg3:#11365c;--ink:#f2f9ff;--mute:#a9c6dc;--sky:#8fd3ff;--pink:#ff5c8a;--line:#1f4a73}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;line-height:1.05}
+p{margin:0 0 14px}
+.band{padding-block:clamp(56px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.kick{color:var(--sky);font-size:16px;font-weight:500;margin-bottom:12px}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:300;margin-bottom:clamp(28px,4vw,48px);max-width:20ch}
+h2 em{font-style:italic;color:var(--sky)}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:62ch}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(10,37,64,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:0 max(5vw,16px);min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;white-space:nowrap;text-decoration:none}
+.brand i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--sky),var(--pink));color:var(--bg);font-style:normal;font-weight:700;font-size:13px}
+nav .scroll{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav .scroll a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;color:var(--mute)}
+nav .scroll a:hover,nav .scroll a:focus-visible{background:var(--bg3);color:#fff;outline:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-top:clamp(48px,6vw,88px)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 70% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 80% 70% at 70% 40%,#000 20%,transparent 75%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center}
+.avail{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font-size:14px;color:var(--mute);margin-bottom:22px}
+.avail::before{content:"";width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.18)}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:300;letter-spacing:-.02em;margin-bottom:18px}
+.hero h1 b{font-weight:600;display:block}
+.hero .role{font-size:clamp(18px,2vw,22px);color:var(--sky);margin-bottom:20px}
+.hero .lead{margin-bottom:28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--pink);color:#fff;box-shadow:0 10px 30px -10px rgba(255,92,138,.7)}
+.btn.s{border:1.5px solid var(--line);background:var(--bg2);color:#fff}
+.btn:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+
+.photo{position:relative;justify-self:center;width:min(100%,420px);aspect-ratio:1}
+.photo .glow{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(143,211,255,.45),transparent 70%);filter:blur(30px)}
+.photo .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 200deg,var(--sky),var(--pink),var(--sky));padding:5px}
+.photo .ring div{width:100%;height:100%;border-radius:50%;background:var(--bg);padding:10px}
+.photo img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.orbit{position:absolute;inset:-7%;border:1px dashed var(--line);border-radius:50%}
+.badge{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(13,45,77,.94);border:1px solid var(--line);box-shadow:0 14px 34px -14px rgba(0,0,0,.6);font-size:14px;line-height:1.25;white-space:nowrap}
+.badge strong{display:block;font-size:17px;color:#fff}
+.badge span{color:var(--mute)}
+.badge svg{width:30px;height:30px;flex:none}
+.b1{top:6%;left:-8%}.b2{top:68%;right:-12%}.b3{bottom:4%;left:-2%}
+
+/* stats */
+.stats{padding-top:0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:20px;background:var(--bg2);overflow:hidden}
+.stat{padding:26px 24px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-size:clamp(34px,4.4vw,52px);font-weight:300;line-height:1;color:#fff;margin-bottom:8px}
+.stat b small{font-size:.5em;color:var(--sky)}
+.stat span{font-size:14.5px;color:var(--mute)}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pl{position:relative;padding:28px;border-radius:20px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.pl::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 70%);opacity:.35}
+.pl svg{width:52px;height:52px;margin-bottom:18px}
+.pl h3{font-size:22px;font-weight:600;margin-bottom:10px}
+.pl p{color:var(--mute);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:13px;padding:4px 11px;border-radius:999px;background:var(--bg3);color:#d6ecfb}
+
+/* experience */
+.alt{background:var(--bg2)}
+.alt .pl,.alt .pc,.alt .card{background:var(--bg)}
+.xp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(24px,5vw,72px)}
+.xp .side p{color:var(--mute)}
+.tl{position:relative;border-left:2px solid var(--line);padding-left:30px}
+.job{position:relative;padding-bottom:32px}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:-39px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg2);border:3px solid var(--sky)}
+.job.now::before{background:var(--pink);border-color:var(--pink);box-shadow:0 0 0 6px rgba(255,92,138,.18)}
+.job .when{font-size:14px;color:var(--sky);font-weight:500}
+.job h3{font-size:21px;font-weight:600;margin:4px 0 2px}
+.job .org{color:var(--mute);margin-bottom:10px}
+.job ul{margin:0;padding-left:18px;color:#d6ecfb}
+.job li{margin-bottom:5px}
+
+/* projects */
+.proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pc{border-radius:20px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.pc:hover{transform:translateY(-4px);border-color:var(--sky)}
+.pc .art{height:150px;background:linear-gradient(160deg,var(--bg3),var(--bg));border-bottom:1px solid var(--line)}
+.pc .art svg{width:100%;height:100%}
+.pc .body{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pc .tag{font-size:13px;color:var(--pink);font-weight:600}
+.pc h3{font-size:19px;font-weight:600}
+.pc p{color:var(--mute);font-size:15.5px;margin:0}
+.pc .chips{margin-top:auto;padding-top:8px}
+.pc.big{grid-column:span 2}
+.pc.big .art{height:200px}
+
+/* teaching */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.course{padding:18px 0;border-bottom:1px solid var(--line)}
+.course .top{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.course h3{font-size:17px;font-weight:500}
+.course strong{font-size:22px;font-weight:300;color:#fff}
+.course .meta{font-size:14px;color:var(--mute);margin-top:2px}
+.bar{height:6px;background:var(--bg3);border-radius:3px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--sky),var(--pink))}
+.note{font-size:14px;color:var(--mute);margin-top:16px}
+.quote{padding:28px;border-radius:20px;background:var(--bg);border:1px solid var(--line);margin-bottom:22px}
+.quote b{display:block;font-size:clamp(44px,6vw,68px);font-weight:300;line-height:1;color:var(--pink)}
+.quote span{color:var(--mute)}
+.list{display:grid;gap:0}
+.list div{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
+.list small{display:block;color:var(--mute);font-size:14px}
+.st{font-size:13px;font-weight:600;padding:3px 11px;border-radius:999px;height:max-content;background:var(--bg3);color:var(--sky)}
+.st.on{background:var(--pink);color:#fff}
+
+/* research */
+.pub{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.pub .yr{font-size:30px;font-weight:300;color:var(--sky);line-height:1}
+.pub .k{font-size:13px;font-weight:600;color:var(--pink);margin-bottom:6px}
+.pub h3{font-size:18px;font-weight:500;line-height:1.3;margin-bottom:6px}
+.pub .src{font-size:14.5px;color:var(--mute)}
+
+/* education */
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cert{padding:18px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.cert b{display:block;font-weight:600;margin-bottom:4px;line-height:1.3}
+.cert span{font-size:14px;color:var(--mute)}
+.cert.ms{border-color:#2d6aa0;background:linear-gradient(160deg,#103a63,var(--bg2))}
+
+/* contact */
+.contact{position:relative;overflow:hidden;background:linear-gradient(135deg,#0f3a64,#0a2540 60%)}
+.contact::before{content:"";position:absolute;right:-120px;bottom:-160px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(255,92,138,.35),transparent 70%)}
+.contact .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact h2{margin-bottom:16px}
+.cl{display:grid;gap:12px}
+.cl a,.cl div{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:rgba(10,37,64,.7);border:1px solid var(--line);text-decoration:none}
+.cl small{display:block;color:var(--mute);font-size:13px}
+.cl b{font-weight:500;overflow-wrap:anywhere}
+.cl svg{width:24px;height:24px;flex:none}
+.cl a:hover{border-color:var(--sky)}
+footer{padding:22px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:980px){.proj{grid-template-columns:repeat(2,minmax(0,1fr))}.pillars{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){
+ .hero .wrap,.xp,.two,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+ .photo{width:min(78%,340px);order:-1}
+ .b1{left:-14%}.b2{right:-16%}.b3{left:-10%}
+ .stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}
+ .brand span{display:none}
+}
+@media(max-width:600px){.proj{grid-template-columns:minmax(0,1fr)}.pc.big{grid-column:auto}.certs{grid-template-columns:minmax(0,1fr)}.pub{grid-template-columns:minmax(0,1fr);gap:6px}.badge{font-size:12.5px;padding:8px 10px}.badge strong{font-size:15px}.badge svg{width:24px;height:24px}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Secciones">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><i>JP</i><span>Joel Pastaz</span></a>
+    <div class="scroll">
+      <a href="#areas">Áreas</a><a href="#experiencia">Experiencia</a><a href="#proyectos">Proyectos</a><a href="#docencia">Docencia</a><a href="#investigacion">Investigación</a><a href="#formacion">Formación</a><a href="#contacto">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" id="inicio">
+  <div class="wrap">
+    <div>
+      <div class="avail">Disponible para proyectos, cargos técnicos y docencia</div>
+      <h1>Joel Fabián <b>Pastaz Montes</b></h1>
+      <div class="role">Ingeniero en Telecomunicaciones · Máster en IoT · Doctorando en IA</div>
+      <p class="lead">Conecto sensores, redes y datos para que las decisiones lleguen a tiempo. Diseño procesos ETL y tableros de BI, opero sistemas de fiscalización vial en dos países, enseño en la Escuela Politécnica Nacional e investigo inteligencia artificial responsable para sistemas Edge.</p>
+      <div class="cta"><a class="btn p" href="#proyectos">Ver proyectos</a><a class="btn s" href="#contacto">Hablemos</a></div>
+    </div>
+    <div class="photo">
+      <div class="orbit"></div>
+      <div class="glow"></div>
+      <div class="ring"><div><img src="foto.jpg" alt="Foto de Joel Pastaz" width="360" height="360"></div></div>
+      <div class="badge b1"><svg viewBox="0 0 30 30"><rect width="30" height="30" rx="8" fill="#ff5c8a"/><path d="M9 15.5l4 4 8-9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>3.85 / 4</strong><span>evaluación docente</span></div></div>
+      <div class="badge b2"><svg viewBox="0 0 30 30"><rect width="30" height="30" rx="8" fill="#8fd3ff"/><rect x="8" y="15" width="3.5" height="7" fill="#0a2540"/><rect x="13.3" y="11" width="3.5" height="11" fill="#0a2540"/><rect x="18.6" y="7" width="3.5" height="15" fill="#0a2540"/></svg><div><strong>PL-300</strong><span>Power BI Data Analyst</span></div></div>
+      <div class="badge b3"><svg viewBox="0 0 30 30"><rect width="30" height="30" rx="8" fill="#11365c" stroke="#8fd3ff"/><path d="M8 12l7-4 7 4-7 4z" fill="#8fd3ff"/><path d="M11 14v4c0 1.5 8 1.5 8 0v-4" stroke="#8fd3ff" stroke-width="1.8" fill="none"/></svg><div><strong>Doctorado</strong><span>IA y ética algorítmica</span></div></div>
+    </div>
+  </div>
+</header>
+
+<section class="stats band" aria-label="En cifras">
+  <div class="wrap">
+    <div class="stat"><b>152<small> h</small></b><span>de capacitación impartidas en la EPN y CPROTEC</span></div>
+    <div class="stat"><b>97.9<small> %</small></b><span>de satisfacción en mi curso más reciente en el CEC-EPN</span></div>
+    <div class="stat"><b>3<small> + 1</small></b><span>artículos científicos, uno en Scopus, y una ponencia magistral</span></div>
+    <div class="stat"><b>2<small> países</small></b><span>con sistemas de fiscalización vial a mi cargo, Ecuador y Perú</span></div>
+  </div>
+</section>
+
+<section class="band" id="areas">
+  <div class="wrap">
+    <div class="kick">Lo que hago</div>
+    <h2>Tres áreas que se <em>alimentan</em> entre sí</h2>
+    <div class="pillars" id="pillars"></div>
+  </div>
+</section>
+
+<section class="band alt" id="experiencia">
+  <div class="wrap xp">
+    <div class="side">
+      <div class="kick">Experiencia</div>
+      <h2>De la red al dato</h2>
+      <p>Empecé en infraestructura de redes, pasé por análisis de negocio en Estados Unidos y hoy trabajo en seguridad y datos para sistemas de tránsito.</p>
+    </div>
+    <div class="tl" id="jobs"></div>
+  </div>
+</section>
+
+<section class="band" id="proyectos">
+  <div class="wrap">
+    <div class="kick">Proyectos destacados</div>
+    <h2>Trabajo con <em>impacto real</em></h2>
+    <div class="proj" id="projects"></div>
+  </div>
+</section>
+
+<section class="band alt" id="docencia">
+  <div class="wrap two">
+    <div>
+      <div class="kick">Docencia</div>
+      <h2>Enseño lo que hago</h2>
+      <div class="quote"><b>100 %</b><span>en la sección del instructor, en la encuesta final del curso de Logística eficiente del CEC-EPN, diciembre de 2026.</span></div>
+      <p class="lead">Instructor del Centro de Educación Continua de la Escuela Politécnica Nacional, con cursos para profesionales del Municipio de Quito y del Banco Central del Ecuador. Reconocido en la Convención de Instructores 2026.</p>
+      <div class="list" id="teach"></div>
+    </div>
+    <div>
+      <div id="courses"></div>
+      <p class="note">Calificación de cada curso sobre 4, según los informes del CEC-EPN.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="investigacion">
+  <div class="wrap">
+    <div class="kick">Investigación</div>
+    <h2>IA eficiente, resiliente y <em>responsable</em></h2>
+    <p class="lead">Mi línea doctoral estudia cómo asignar recursos en sistemas Edge con aprendizaje por refuerzo, sin perder de vista la ética algorítmica. ORCID 0009-0002-2984-594X.</p>
+    <div id="pubs"></div>
+  </div>
+</section>
+
+<section class="band alt" id="formacion">
+  <div class="wrap two">
+    <div>
+      <div class="kick">Formación</div>
+      <h2>Formación académica</h2>
+      <div class="list" id="degrees"></div>
+      <div class="kick" style="margin-top:36px">Habilidades</div>
+      <div id="skills"></div>
+    </div>
+    <div>
+      <div class="kick">Certificaciones</div>
+      <div class="certs" id="certs"></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact band" id="contacto">
+  <div class="wrap">
+    <div>
+      <div class="kick">Contacto</div>
+      <h2>¿Tienes un proyecto de datos, IoT o IA?</h2>
+      <p class="lead">También estoy abierto a docencia de grado y posgrado. Escríbeme y conversamos.</p>
+    </div>
+    <div class="cl">
+      <a href="mailto:f.montes999@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="#8fd3ff" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><small>Correo</small><b>f.montes999@gmail.com</b></span></a>
+      <a href="https://wa.me/593995972143" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#8fd3ff" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 8.5c0 3 2.5 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1.2-.5-2.3-1.6-2.8-2.8l.8-1-1-2z" fill="#8fd3ff" stroke="none"/></svg><span><small>WhatsApp</small><b>+593 99 597 2143</b></span></a>
+      <a href="https://www.linkedin.com/in/joel-fabian-pastaz-montes-576158205/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#8fd3ff"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg><span><small>LinkedIn</small><b>Joel Fabián Pastaz Montes</b></span></a>
+      <a href="https://github.com/fmontes999-dotcom" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#8fd3ff"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg><span><small>GitHub</small><b>github.com/fmontes999-dotcom</b></span></a>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#8fd3ff" stroke-width="1.8"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span><small>Ciudad</small><b>Quito, Ecuador</b></span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#8fd3ff" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span><small>Idiomas</small><b>Español nativo · Inglés B2</b></span></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Joel Fabián Pastaz Montes</span><span>Quito, Ecuador</span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const chips=a=>'<div class="chips">'+a.map(x=>`<span>${esc(x)}</span>`).join('')+'</div>';
+
+const pillars=[
+ {c:'#8fd3ff',t:'Datos e inteligencia artificial',d:'Procesos ETL, modelado y tableros que convierten datos operativos en decisiones. Python, SQL y la nube de Microsoft.',k:['Power BI','PostgreSQL','Python','Azure','Machine Learning'],
+  s:'<svg viewBox="0 0 52 52"><rect width="52" height="52" rx="14" fill="#11365c"/><rect x="12" y="28" width="6" height="12" rx="2" fill="#8fd3ff"/><rect x="23" y="20" width="6" height="20" rx="2" fill="#8fd3ff"/><rect x="34" y="12" width="6" height="28" rx="2" fill="#ff5c8a"/></svg>'},
+ {c:'#ff5c8a',t:'IoT, redes y seguridad',d:'Sensores, cámaras y nodos Edge conectados de forma segura, desde la red LAN/WAN hasta la integración con plataformas externas.',k:['IoT','Edge Computing','LAN / WAN','Seguridad de datos'],
+  s:'<svg viewBox="0 0 52 52"><rect width="52" height="52" rx="14" fill="#11365c"/><circle cx="26" cy="30" r="4" fill="#ff5c8a"/><path d="M18 22a11 11 0 0 1 16 0M13 17a18 18 0 0 1 26 0" stroke="#8fd3ff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M26 34v8" stroke="#8fd3ff" stroke-width="2.6" stroke-linecap="round"/></svg>'},
+ {c:'#b9a6ff',t:'Docencia e investigación',d:'Cursos de educación continua para profesionales e investigación doctoral en IA responsable, con publicaciones revisadas por pares.',k:['Educación continua','Aprendizaje por refuerzo','Ética algorítmica'],
+  s:'<svg viewBox="0 0 52 52"><rect width="52" height="52" rx="14" fill="#11365c"/><path d="M12 22l14-8 14 8-14 8z" fill="#8fd3ff"/><path d="M18 26v8c0 3 16 3 16 0v-8" stroke="#ff5c8a" stroke-width="2.6" fill="none"/><path d="M40 22v9" stroke="#8fd3ff" stroke-width="2.6" stroke-linecap="round"/></svg>'}
+];
+$('pillars').innerHTML=pillars.map(p=>`<div class="pl" style="--c:${p.c}">${p.s}<h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${chips(p.k)}</div>`).join('');
+
+const jobs=[
+ {now:1,t:'Técnico en Seguridad y Datos',o:'Great-Corporation S.A.S. · Quito',w:'dic. 2025 – actualidad',d:['Fiscalización vial con cámaras Ekin y Gatso para los consorcios SEVIDU (Durán, Ecuador) y SETRAPI (Piura, Perú).','Desarrollo e integración de casilleros electrónicos con las plataformas CASIEL y SAT.','Procesos ETL y análisis de datos con BI y Python (Flask) para la toma de decisiones.']},
+ {now:1,t:'Instructor de educación continua',o:'Centro de Educación Continua · Escuela Politécnica Nacional',w:'2026',d:['Cursos de PostgreSQL, IA para automatización, Big Data e IA, y Logística eficiente.']},
+ {t:'Supervisor de Operaciones y Ventas',o:'Cedar Point · Sandusky, Ohio, EE. UU.',w:'may. 2025 – sept. 2025',d:['Análisis de ventas y KPIs operativos con herramientas de Business Intelligence.','Supervisión de equipos en un entorno internacional de alta demanda.']},
+ {t:'Técnico Docente 1',o:'Departamento de Ciencias Exactas · Universidad de las Fuerzas Armadas ESPE',w:'nov. 2024 – mar. 2025',d:[]},
+ {t:'Analista Junior de TI',o:'Atrilco Cía. Ltda. · Quito',w:'sept. 2022 – nov. 2023',d:['Configuración, mantenimiento y soporte de redes LAN/WAN.','Soluciones de datos con Python, PostgreSQL y Business Intelligence.']}
+];
+$('jobs').innerHTML=jobs.map(j=>`<div class="job${j.now?' now':''}"><div class="when">${esc(j.w)}</div><h3>${esc(j.t)}</h3><div class="org">${esc(j.o)}</div>${j.d.length?'<ul>'+j.d.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':''}</div>`).join('');
+
+const art={
+ road:'<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><path d="M0 200 L170 70 L230 70 L400 200Z" fill="#0a2540"/><path d="M200 80 V200" stroke="#8fd3ff" stroke-width="4" stroke-dasharray="14 12"/><rect x="292" y="46" width="8" height="110" fill="#a9c6dc"/><rect x="266" y="34" width="60" height="26" rx="5" fill="#f2f9ff"/><circle cx="314" cy="47" r="8" fill="#0a2540"/><circle cx="315" cy="46" r="3" fill="#ff5c8a"/><path d="M266 60 L150 170 L230 170Z" fill="#8fd3ff" opacity=".18"/><rect x="160" y="140" width="70" height="30" rx="8" fill="#ff5c8a"/><rect x="170" y="130" width="50" height="16" rx="5" fill="#ff8fab"/><circle cx="175" cy="172" r="7" fill="#06182b"/><circle cx="215" cy="172" r="7" fill="#06182b"/><text x="24" y="38" fill="#a9c6dc" font-size="15" font-family="Hanken Grotesk,sans-serif">Ecuador · Perú</text></svg>',
+ river:'<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><path d="M0 120 L80 80 L160 110 L250 60 L330 100 L400 70 V200 H0Z" fill="#164a74"/><path d="M0 150 C100 120 200 175 300 150 S380 130 400 140 V200 H0Z" fill="#2d7fb5"/><path d="M0 170 C120 150 220 195 400 165 V200 H0Z" fill="#8fd3ff" opacity=".55"/><rect x="194" y="96" width="6" height="54" fill="#f2f9ff"/><circle cx="197" cy="92" r="9" fill="#ff5c8a" stroke="#fff" stroke-width="2"/><path d="M182 80 a20 20 0 0 1 30 0M175 71 a30 30 0 0 1 44 0" stroke="#8fd3ff" stroke-width="2.5" fill="none"/><text x="24" y="38" fill="#a9c6dc" font-size="15" font-family="Hanken Grotesk,sans-serif">Río Puyo · Amazonía</text></svg>',
+ edge:'<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><g stroke="#8fd3ff" stroke-width="2" opacity=".6"><path d="M200 100 L90 50M200 100 L90 150M200 100 L320 50M200 100 L320 150"/></g><rect x="165" y="76" width="70" height="48" rx="10" fill="#11365c" stroke="#ff5c8a" stroke-width="2.5"/><rect x="177" y="90" width="46" height="6" rx="3" fill="#8fd3ff"/><rect x="177" y="102" width="28" height="6" rx="3" fill="#ff5c8a"/><g fill="#f2f9ff"><rect x="70" y="38" width="40" height="22" rx="5"/><rect x="70" y="140" width="40" height="22" rx="5"/><rect x="300" y="38" width="40" height="22" rx="5"/><rect x="300" y="140" width="40" height="22" rx="5"/></g><g fill="#0a2540"><circle cx="100" cy="49" r="5"/><circle cx="100" cy="151" r="5"/><circle cx="330" cy="49" r="5"/><circle cx="330" cy="151" r="5"/></g></svg>',
+ bi:'<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><rect x="40" y="30" width="320" height="150" rx="12" fill="#0a2540" stroke="#1f4a73"/><g fill="#8fd3ff"><rect x="70" y="120" width="22" height="40" rx="3"/><rect x="104" y="96" width="22" height="64" rx="3"/><rect x="138" y="80" width="22" height="80" rx="3"/></g><rect x="172" y="60" width="22" height="100" rx="3" fill="#ff5c8a"/><path d="M220 140 C250 100 280 130 310 80 L340 70" stroke="#8fd3ff" stroke-width="3" fill="none"/><circle cx="340" cy="70" r="5" fill="#ff5c8a"/><rect x="220" y="48" width="70" height="10" rx="5" fill="#1f4a73"/></svg>',
+ box:'<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><rect x="130" y="30" width="140" height="140" rx="14" fill="#11365c" stroke="#8fd3ff" stroke-width="2"/><g fill="#0a2540" stroke="#1f4a73"><rect x="146" y="46" width="50" height="50" rx="6"/><rect x="204" y="46" width="50" height="50" rx="6"/><rect x="146" y="104" width="50" height="50" rx="6"/></g><rect x="204" y="104" width="50" height="50" rx="6" fill="#ff5c8a"/><path d="M40 100 H130M270 100 H360" stroke="#8fd3ff" stroke-width="2" stroke-dasharray="6 6"/><text x="24" y="38" fill="#a9c6dc" font-size="15" font-family="Hanken Grotesk,sans-serif">CASIEL · SAT</text></svg>',
+ db:'<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><ellipse cx="200" cy="54" rx="70" ry="20" fill="#8fd3ff"/><path d="M130 54v90c0 11 31 20 70 20s70-9 70-20V54c0 11-31 20-70 20s-70-9-70-20z" fill="#11365c"/><path d="M130 84c0 11 31 20 70 20s70-9 70-20M130 114c0 11 31 20 70 20s70-9 70-20" stroke="#ff5c8a" stroke-width="2.5" fill="none"/><text x="290" y="170" fill="#f2f9ff" font-size="28" font-weight="300" font-family="Hanken Grotesk,sans-serif">4.00</text></svg>'
+};
+const projects=[
+ {a:'road',big:1,g:'Seguridad y datos',t:'Fiscalización vial en Ecuador y Perú',d:'Operación de sistemas de cámaras Ekin y Gatso para los consorcios SEVIDU (Durán) y SETRAPI (Piura), con integraciones a plataformas externas y mantenimiento de servidores.',c:['Cámaras','Integración','Servidores']},
+ {a:'river',g:'Trabajo Fin de Máster',t:'Monitoreo IoT del río Puyo',d:'Sistema IoT para monitorizar la calidad del agua del río Puyo, en la Amazonía ecuatoriana.',c:['IoT','Sensores','Tiempo real']},
+ {a:'edge',g:'Investigación doctoral',t:'Videovigilancia Edge con aprendizaje por refuerzo',d:'Asignación dinámica de recursos, predicción y resiliencia en nodos Edge. Ponencia magistral en 2026.',c:['Aprendizaje por refuerzo','Edge']},
+ {a:'bi',g:'Datos',t:'Procesos ETL y tableros de BI',d:'Procesos ETL y análisis de datos con Python (Flask), PostgreSQL y Power BI para decisiones operativas.',c:['Python','Power BI']},
+ {a:'box',g:'Integración',t:'Casilleros electrónicos',d:'Desarrollo e integración de casilleros electrónicos con las plataformas CASIEL y SAT.',c:['Integración','APIs']},
+ {a:'db',g:'Docencia',t:'Curso de PostgreSQL avanzado',d:'Curso de 32 horas de administración, respaldo y monitoreo de PostgreSQL, evaluado con 4.00 sobre 4.',c:['PostgreSQL','EPN']}
+];
+$('projects').innerHTML=projects.map(p=>`<article class="pc${p.big?' big':''}"><div class="art">${art[p.a]}</div><div class="body"><div class="tag">${esc(p.g)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${chips(p.c)}</div></article>`).join('');
+
+const courses=[
+ {n:'Logística eficiente, distribución y tiempos de entrega',m:'Diciembre de 2026 · satisfacción 97.9 %',v:3.92},
+ {n:'Administración avanzada de PostgreSQL',m:'32 horas',v:4.00},
+ {n:'IA para automatización y recolección de datos',m:'25 horas',v:3.83},
+ {n:'Fundamentos de Big Data e Inteligencia Artificial',m:'25 horas',v:3.71}
+];
+$('courses').innerHTML=courses.map(c=>`<div class="course"><div class="top"><h3>${esc(c.n)}</h3><strong>${c.v.toFixed(2)}</strong></div><div class="meta">${esc(c.m)}</div><div class="bar"><i style="width:${c.v/4*100}%"></i></div></div>`).join('');
+
+const teach=[
+ {t:'Técnico Docente 1',s:'Universidad de las Fuerzas Armadas ESPE · 2024–2025'},
+ {t:'Tutor académico, Proyecto TEPES',s:'Universidad Politécnica Salesiana · 2021–2022'},
+ {t:'Instructor de Programación en Python, 70 h',s:'CPROTEC Capacitaciones · 2021–2022'}
+];
+$('teach').innerHTML=teach.map(x=>`<div><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span></div>`).join('');
+
+const pubs=[
+ {y:'2026',k:'Ponencia magistral',t:'Asignación dinámica de recursos en videovigilancia Edge mediante aprendizaje por refuerzo, predicción y resiliencia',s:'IV Congreso Fronteras del Conocimiento · Universidad Americana de Europa (UNADE)'},
+ {y:'2026',k:'Artículo',t:'Internet de las cosas y análisis de datos en tiempo real: una revisión sistemática sobre aplicaciones, retos y tendencias',s:'Villegas Arreaga, D. E., y Pastaz Montes, J. F. · Conexus Revista Multidisciplinar · DOI 10.64018/conexus.v3i1.22'},
+ {y:'2025',k:'Trabajo Fin de Máster',t:'Monitorización de la calidad de agua del río Puyo (Ecuador) mediante tecnologías IoT',s:'Máster Universitario en Internet de las Cosas · Universidad Internacional de La Rioja'},
+ {y:'2025',k:'Artículo',t:'Impacto de los softwares educativos especializados para el fortalecimiento de competencias laborales',s:'López Chalán, R. B., Pastaz Montes, J. F., y Lozada Lozada, R. F. · Conexus Revista Multidisciplinar · DOI 10.64018/conexus.v2i1.8'},
+ {y:'2024',k:'Artículo indexado en Scopus',t:'Architectures and Methodologies of Internet of Robotic Things Systems: A Systematic Review',s:'López López, A., Balseca Jaramillo, D., Delgado Salgado, P., Pastaz Montes, J., y Gutiérrez Rueda, P. · Nanotechnology Perceptions · DOI 10.62441/nano-ntp.v20iS4.22'}
+];
+$('pubs').innerHTML=pubs.map(p=>`<div class="pub"><div class="yr">${esc(p.y)}</div><div><div class="k">${esc(p.k)}</div><h3>${esc(p.t)}</h3><div class="src">${esc(p.s)}</div></div></div>`).join('');
+
+const degrees=[
+ {t:'Doctorado en Inteligencia Artificial y Ética Algorítmica',s:'Universidad Americana de Europa (UNADE) · México',st:'En curso',on:1},
+ {t:'Máster Universitario en Internet de las Cosas',s:'Universidad Internacional de La Rioja (UNIR) · España',st:'Titulado'},
+ {t:'Ingeniero en Telecomunicaciones',s:'Universidad Politécnica Salesiana · Ecuador',st:'Titulado'}
+];
+$('degrees').innerHTML=degrees.map(d=>`<div><span><b>${esc(d.t)}</b><small>${esc(d.s)}</small></span><span class="st${d.on?' on':''}">${esc(d.st)}</span></div>`).join('');
+
+$('skills').innerHTML=chips(['Python','Flask','SQL','PostgreSQL','Power BI','ETL','Machine Learning','Big Data','Microsoft Azure','Seguridad de datos','IoT','Edge Computing','LAN / WAN','Cámaras Ekin y Gatso','Automatización']);
+
+const certs=[
+ {ms:1,t:'Microsoft Power BI Data Analyst Associate (PL-300)',s:'Microsoft · 2026'},
+ {ms:1,t:'Microsoft Azure Fundamentals (AZ-900)',s:'Microsoft · 2024'},
+ {t:'Auditor interno ISO 9001, 14001 y 45001',s:'CENFORPRO · 2025'},
+ {t:'Azure Security Engineer (AZ-500), preparación',s:'Coursera y Microsoft · 2026'},
+ {t:'Generación de contenidos con IA, 40 h',s:'Universidad de las Fuerzas Armadas ESPE · 2025'},
+ {t:'Programación en Python, 75 h',s:'Universidad Internacional de La Rioja · 2024'},
+ {t:'Diplomado técnico en sistemas informáticos, 443 h',s:'Fundación Carlos Slim · 2023'}
+];
+$('certs').innerHTML=certs.map(c=>`<div class="cert${c.ms?' ms':''}"><b>${esc(c.t)}</b><span>${esc(c.s)}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
